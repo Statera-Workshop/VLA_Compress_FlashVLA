@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| FlashVLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.120 | 0 / 3 |
+| FlashVLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.120 | 0 / 5 |
 
 ## Method
 
@@ -29,8 +29,10 @@ Value: closed-loop success rate (right block released on the right plate within 
 | 777 | `va_flashvla_v2` | 0.120 | 0.165 | 0.585 | 0.624 -> 0.041 | fail(below_min) |
 | 778 | `va_flashvla_v2_s778` | 0.835 | 0.165 | 0.895 | 0.415 -> 0.013 | fail(below_min) |
 | 779 | `va_flashvla_v2_s779` | 0.130 | 0.165 | 0.608 | 0.624 -> 0.038 | fail(below_min) |
+| 780 | `va_flashvla_v2_s780` | 0.830 | 0.165 | 0.900 | 0.392 -> 0.013 | fail(below_min) |
+| 781 | `va_flashvla_v2_s781` | 0.820 | 0.165 | 0.891 | 0.383 -> 0.013 | fail(below_min) |
 
-All 3 finished seeds: mean 0.362, range 0.120 - 0.835 (failed runs included).
+All 5 finished seeds: mean 0.547, range 0.120 - 0.835 (failed runs included).
 
 ![training loss](curve.png)
 
@@ -69,6 +71,8 @@ First version: an error of ours, not a result of the method. The instruction sta
 - seed 777 (`va_flashvla_v2`): fail(below_min) - 0.11999999731779099 < 0.585
 - seed 778 (`va_flashvla_v2_s778`): fail(below_min) - 0.8349999785423279 < 0.8955
 - seed 779 (`va_flashvla_v2_s779`): fail(below_min) - 0.12999999523162842 < 0.6075
+- seed 780 (`va_flashvla_v2_s780`): fail(below_min) - 0.8299999833106995 < 0.9
+- seed 781 (`va_flashvla_v2_s781`): fail(below_min) - 0.8199999928474426 < 0.891
 
 If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
