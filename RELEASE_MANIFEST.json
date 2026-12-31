@@ -1,9 +1,9 @@
 {
   "assets": [
     {
-      "file": "va_flashvla_model.pth",
-      "run": "va_flashvla",
-      "sha256": "b01c6ce8607a586f2dfc49f567f28e61a373c58810c4975b1671c45f5bf2cc85",
+      "file": "va_flashvla_v2_model.pth",
+      "run": "va_flashvla_v2",
+      "sha256": "89601b7f2421aed5cf24d27bade218122dbc0f7b29f7144b0fef9fac2486947b",
       "mb": 58.5
     }
   ]

@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| FlashVLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.030 | 0 / 1 |
+| FlashVLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.120 | 0 / 1 |
 
 ## Method
 
@@ -26,7 +26,7 @@ Value: closed-loop success rate (right block released on the right plate within 
 
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
-| 777 | `va_flashvla` | 0.030 | 0.165 | 0.590 | 0.618 -> 0.039 | fail(below_min) |
+| 777 | `va_flashvla_v2` | 0.120 | 0.165 | 0.585 | 0.624 -> 0.041 | fail(below_min) |
 
 ![training loss](curve.png)
 
@@ -40,20 +40,29 @@ Value: closed-loop success rate (right block released on the right plate within 
 | demos | 6000 |
 | simple_reference | 0.165 |
 | train_min | 15.0 |
-| success_uncompressed | 0.655 |
-| image_tokens_kept_of_64 | 45.0 |
-| reused_chunks | 0.0273 |
-| peak_vram_gb | 2.17 |
+| success_uncompressed | 0.65 |
+| success_pruning_path_keeping_all | 0.66 |
+| image_tokens_kept_of_64 | 32.0 |
+| reused_chunks | 0.0173 |
+| peak_vram_gb | 2.16 |
 
 </details>
 
 One synthetic task with simple graphics and idealised gripping. This says nothing about LIBERO, SimplerEnv or real robots, and speed-ups claimed in the paper were not measured.
 
+## Earlier version (kept)
+
+First version: an error of ours, not a result of the method. The instruction stands before the image, so under the causal mask its attention to the image was always zero; the token score was undefined and instruction tokens were dropped. Version 2 computes this relevance without the causal mask.
+
+| seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
+|---|---|---|---|---|---|---|
+| 777 | `va_flashvla` | 0.030 | 0.165 | 0.590 | 0.618 -> 0.039 | fail(below_min) |
+
 ## Known failures - challengers welcome
 
 **This method did not pass the S rule here (seed 777).** The failed runs are published as they are:
 
-- seed 777 (`va_flashvla`): fail(below_min) - 0.029999999329447746 < 0.5895
+- seed 777 (`va_flashvla_v2`): fail(below_min) - 0.11999999731779099 < 0.585
 
 If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
@@ -61,14 +70,14 @@ S rule: completed; mean training loss of the last 10 % of the steps <= 0.8 x the
 
 ## Weights
 
-Release v1.0: `va_flashvla_model.pth` (58.5 MB), SHA-256 `b01c6ce8607a586f2dfc49f567f28e61a373c58810c4975b1671c45f5bf2cc85`.
+Release v1.0: `va_flashvla_v2_model.pth` (58.5 MB), SHA-256 `89601b7f2421aed5cf24d27bade218122dbc0f7b29f7144b0fef9fac2486947b`.
 
 ## Reproduce
 
 ```bash
 export P2_ROOT=$PWD/work && mkdir -p $P2_ROOT/datasets   # put the data named above in $P2_ROOT/datasets
 cd code
-P2_SEED=777 python p11_vla.py --model flashvla --name va_flashvla
+P2_SEED=777 python p11_vla.py --model flashvla --name va_flashvla_v2
 python s_table.py
 ```
 

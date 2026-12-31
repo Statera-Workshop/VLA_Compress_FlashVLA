@@ -1,0 +1,36 @@
+{
+  "model": "va_flashvla_v2",
+  "group": "VLA",
+  "stage": "S-train",
+  "metric": "success_rate",
+  "value": 0.11999999731779099,
+  "baseline": 0.16500000655651093,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.585
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-31 14:39:33",
+  "extra": {
+    "trained_params": 14618117,
+    "base": "SmolVLM-256M-Instruct (first 12 language layers, frozen) + flow-matching expert",
+    "light_reimplementation": true,
+    "seed": 777,
+    "bs": 32,
+    "demos": 6000,
+    "simple_reference": 0.16500000655651093,
+    "train_min": 15.0,
+    "success_uncompressed": 0.6499999761581421,
+    "success_pruning_path_keeping_all": 0.6599999666213989,
+    "image_tokens_kept_of_64": 32.0,
+    "reused_chunks": 0.017272727272727273,
+    "peak_vram_gb": 2.16,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 0.6237262319653706,
+  "last10_loss": 0.041319939796192806,
+  "steps": 32674,
+  "gpu_h": 0.352,
+  "end": "2026-12-31 15:00:39"
+}
